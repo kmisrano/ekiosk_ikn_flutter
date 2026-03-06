@@ -1,0 +1,49 @@
+name: flutter_application_practice
+description: "A new Flutter project."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.9.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  carousel_slider: ^5.1.1
+  video_player: ^2.10.0
+  intl: ^0.20.2
+  flutter_inappwebview: ^6.1.5
+  webview_flutter: ^4.13.0
+  webview_flutter_android: ^4.10.2
+  http: ^1.5.0
+  kiosk_mode: ^0.7.0+1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+  - assets/images/
+  - assets/videos/
+  fonts:
+    - family: SutasomaDisplay
+      fonts:
+        - asset: assets/fonts/SutasomaDisplay-Regular.otf
+        - asset: assets/fonts/SutasomaDisplay-Bold.otf
+          weight: 700
+        - asset: assets/fonts/SutasomaDisplay-ExtraBold.otf 
+          weight: 800
+        - asset: assets/fonts/SutasomaDisplay-SemiBold.otf 
+          weight: 600
+    - family: SutasomaText
+      fonts:
+        - asset: assets/fonts/SutasomaText-Regular.otf
+        - asset: assets/fonts/SutasomaText-Bold.otf
+          weight: 700
+        - asset: assets/fonts/SutasomaText-ExtraBold.otf 
+          weight: 800
+        - asset: assets/fonts/SutasomaText-SemiBold.otf 
+          weight: 600
