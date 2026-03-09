@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
 import 'dart:async';
+
+import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 class TimeWidget extends StatefulWidget {
@@ -11,34 +12,27 @@ class TimeWidget extends StatefulWidget {
 
 class _TimeWidgetState extends State<TimeWidget> {
   late String _timeString;
-  late Timer _timer;
+  Timer? _timer;
 
   @override
   void initState() {
     super.initState();
     _timeString = _getCurrentTime();
-    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (!mounted) return;
       setState(() {
         _timeString = _getCurrentTime();
       });
     });
   }
 
-  
   String _getCurrentTime() {
-    // Get current time in UTC
-    final nowUtc = DateTime.now().toUtc();
-
-    // Convert it to Asia/Makassar time (UTC+8)
-    final makassarTime = nowUtc.add(const Duration(hours: 8));
-
-    // Format the time (you can change to 'hh:mm:ss a' for 12-hour format)
-    return DateFormat('HH:mm:ss').format(makassarTime);
+    return DateFormat('HH:mm:ss').format(DateTime.now());
   }
 
   @override
   void dispose() {
-    _timer.cancel();
+    _timer?.cancel();
     super.dispose();
   }
 

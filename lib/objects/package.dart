@@ -1,5 +1,3 @@
-
-
 class Package {
   final String routeID;
   final int arrivalTime;
@@ -9,8 +7,7 @@ class Package {
   final String routeColor;
   final String routeTextColor;
 
-  //constructor
-  Package({
+  const Package({
     required this.routeID,
     required this.arrivalTime,
     required this.routeShortName,
@@ -22,23 +19,22 @@ class Package {
 
   factory Package.fromJson(Map<String, dynamic> json) {
     return Package(
-      routeID: json['RouteID'],
-      arrivalTime: json['ETA'],
-      routeShortName: json['RouteShortName'],
-      routeLongName: json['RouteLongName'],
-      vehicleID: json['VehicleID'],
-      routeColor: json['RouteColor'],
-      routeTextColor: json['RouteTextColor'],
+      routeID: json['RouteID']?.toString() ?? '',
+      arrivalTime: (json['ETA'] as num?)?.toInt() ?? 0,
+      routeShortName: json['RouteShortName']?.toString() ?? '',
+      routeLongName: json['RouteLongName']?.toString() ?? '',
+      vehicleID: json['VehicleID']?.toString() ?? '',
+      routeColor: json['RouteColor']?.toString() ?? '000000',
+      routeTextColor: json['RouteTextColor']?.toString() ?? 'FFFFFF',
     );
   }
 
-  //methods
   Map<String, dynamic> toMap() {
     return {
       'routeID': routeID,
       'arrivalTime': arrivalTime,
       'routeShortName': routeShortName,
-      'routeLongName': routeShortName,
+      'routeLongName': routeLongName,
       'vehicleID': vehicleID,
       'routeColor': routeColor,
       'routeTextColor': routeTextColor,

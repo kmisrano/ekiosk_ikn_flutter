@@ -3,30 +3,30 @@ import 'package:flutter_application_practice/features/transportation/time_widget
 
 class HeaderContainer extends StatelessWidget {
   const HeaderContainer({super.key});
-  
+
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+
     return Container(
-      height: MediaQuery.sizeOf(context).height * 0.03,
-      margin: EdgeInsets.only(
-        top: 5, left: 5, right: 5, bottom: 5
-      ),
-      decoration: BoxDecoration(
+      height: size.height * 0.03,
+      margin: const EdgeInsets.fromLTRB(5, 5, 5, 5),
+      decoration: const BoxDecoration(
         color: Color(0xFF5B3D1E),
       ),
       child: Row(
         children: [
           Container(
-            width: MediaQuery.sizeOf(context).width * 0.22,
+            width: size.width * 0.22,
             decoration: BoxDecoration(
-              color: Color(int.parse('0xFFEE2F24')),
+              color: const Color(0xFFEE2F24),
               borderRadius: BorderRadius.circular(2.0),
             ),
-            child: Center(
+            child: const Center(
               child: Text(
                 'Info Bus IKN',
                 style: TextStyle(
-                  color: Color(int.parse('0xFFFFFFFF')),
+                  color: Color(0xFFFFFFFF),
                   fontFamily: 'SutasomaText',
                   fontSize: 36,
                   fontWeight: FontWeight.w600,
@@ -35,27 +35,31 @@ class HeaderContainer extends StatelessWidget {
             ),
           ),
           SizedBox(
-            width: MediaQuery.sizeOf(context).width * 0.5,
-            child: 
-              Center(child: Text(
-                'Halte Rusun ASN 3',style: TextStyle(
-              fontFamily: 'SutasomaDisplay',
-              fontSize: 36,
-              fontWeight: FontWeight.w800,
-              color: Color(0xFFFFFFFF),
-              ),)),
+            width: size.width * 0.5,
+            child: const Center(
+              child: Text(
+                'Halte Rusun ASN 3',
+                style: TextStyle(
+                  fontFamily: 'SutasomaDisplay',
+                  fontSize: 36,
+                  fontWeight: FontWeight.w800,
+                  color: Color(0xFFFFFFFF),
+                ),
+              ),
+            ),
           ),
-          Spacer(),
+          const Spacer(),
           SizedBox(
-            width: MediaQuery.sizeOf(context).width * 0.22,
-            child: Row(children: [
-              Spacer(), 
-              SizedBox(width: MediaQuery.sizeOf(context).width *0.125, child:TimeWidget()),
-            ],)
+            width: size.width * 0.22,
+            child: Row(
+              children: [
+                const Spacer(),
+                SizedBox(width: size.width * 0.125, child: const TimeWidget()),
+              ],
+            ),
           ),
-      ],
-        
-      )
+        ],
+      ),
     );
   }
 }

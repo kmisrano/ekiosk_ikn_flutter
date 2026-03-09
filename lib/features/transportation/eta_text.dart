@@ -1,20 +1,15 @@
 import 'package:flutter/material.dart';
 
-class EtaText extends StatefulWidget {
-  const EtaText({super.key});
+class EtaText extends StatelessWidget {
+  const EtaText({super.key, this.eta = ''});
 
-  @override
-  State<EtaText> createState() => _EtaTextState();
-} 
-
-class _EtaTextState extends State<EtaText> {
-  String eta = '';
+  final String eta;
 
   @override
   Widget build(BuildContext context) {
     return Text(
       eta,
-      style: TextStyle(
+      style: const TextStyle(
         fontFamily: 'SutasomaText',
         fontSize: 24,
         fontWeight: FontWeight.w600,

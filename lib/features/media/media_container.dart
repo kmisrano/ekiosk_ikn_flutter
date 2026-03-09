@@ -1,27 +1,26 @@
 import 'package:flutter/material.dart';
-//import 'package:flutter_application_practice/features/media/show_schedule.dart';
-//import 'package:flutter_application_practice/features/media/show_schedule.dart';
+import 'package:flutter_application_practice/core/app_constants.dart';
 import 'package:flutter_application_practice/features/media/web_view.dart';
-//import 'media_slider.dart';
 
 class MediaContainer extends StatelessWidget {
   const MediaContainer({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final width = MediaQuery.sizeOf(context).width;
+
     return Container(
       alignment: Alignment.center,
-      height: (MediaQuery.sizeOf(context).width-30) * 1.25,
-      width: MediaQuery.sizeOf(context).width,
-      padding: EdgeInsets.only(
-          top: 5, left: 5, right: 5, bottom: 5),
-      margin: EdgeInsets.only(
-          top: 10, left: 15, right: 15, bottom: 15
-        ),
-      decoration: BoxDecoration(
+      height: (width - 30) * 1.25,
+      width: width,
+      padding: const EdgeInsets.all(5),
+      margin: const EdgeInsets.fromLTRB(15, 10, 15, 15),
+      decoration: const BoxDecoration(
         color: Color(0xFFFFFCED),
       ),
-      child: AbsorbPointer(child: WebView(url: 'https://posterbooking.co.uk/view-screen/azgyp3t8'))
+      child: const AbsorbPointer(
+        child: WebView(url: AppConstants.mediaUrl),
+      ),
     );
   }
 }

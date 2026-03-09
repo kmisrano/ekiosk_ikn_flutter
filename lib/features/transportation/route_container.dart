@@ -1,9 +1,12 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_application_practice/objects/package.dart';
-import 'route_box.dart';
 import 'dart:async';
 import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_application_practice/core/app_constants.dart';
+import 'package:flutter_application_practice/objects/package.dart';
 import 'package:http/http.dart' as http;
+
+import 'route_box.dart';
 
 class RouteContainer extends StatefulWidget {
   const RouteContainer({super.key});
@@ -11,88 +14,104 @@ class RouteContainer extends StatefulWidget {
   @override
   State<RouteContainer> createState() => _RouteContainerState();
 }
+
 class _RouteContainerState extends State<RouteContainer> {
-  late Timer _timer;
-  List<Package> _packages = [];
-  List<Package> _data = [];
+  static const _refreshInterval = Duration(seconds: 5);
+  static const _requestTimeout = Duration(seconds: 10);
+
+  Timer? _timer;
+  List<Package> _packages = const [];
 
   @override
   void initState() {
     super.initState();
-    _fetchData(); // Initial load
-
-    // Refresh every 5 seconds
-    _timer = Timer.periodic(Duration(seconds: 5), (timer) {
-      _fetchData();
-    });
+    unawaited(_fetchData());
+    _timer = Timer.periodic(_refreshInterval, (_) => unawaited(_fetchData()));
   }
 
-   @override
+  @override
   void dispose() {
-    _timer.cancel(); // This line uses _timer, so no warning
+    _timer?.cancel();
     super.dispose();
   }
 
   Future<void> _fetchData() async {
-    final response = await http.get(Uri.parse('http://34.101.70.85:8080/getETA/H013'));
-    _data = (jsonDecode(response.body) as List)
-            .map((data) => Package.fromJson(data))
-            .toList();  
-    if (response.statusCode == 200) {
-      setState(() {
-        if (response.body=='null') {
-          _packages = [];
-          return;
-        }
-        _packages = _data;
-        // _packages = jsonDecode(response.body);
-      });
-    } else {
-      throw Exception('Failed to load data: ${response.statusCode}');
+    try {
+      final url = Uri.parse(
+        '${AppConstants.apiBaseUrl}/getETA/${AppConstants.stopId}',
+      );
+      final response = await http.get(url).timeout(_requestTimeout);
+
+      if (response.statusCode != 200) {
+        debugPrint('Failed to load data: ${response.statusCode}');
+        return;
+      }
+
+      if (response.body.trim().isEmpty || response.body.trim() == 'null') {
+        if (!mounted) return;
+        setState(() => _packages = const []);
+        return;
+      }
+
+      final decoded = jsonDecode(response.body);
+      if (decoded is! List) {
+        debugPrint('Unexpected response payload: ${response.body}');
+        return;
+      }
+
+      final packages = decoded
+          .whereType<Map<String, dynamic>>()
+          .map(Package.fromJson)
+          .toList(growable: false);
+
+      if (!mounted) return;
+      setState(() => _packages = packages);
+    } catch (error) {
+      debugPrint('ETA fetch error: $error');
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    double containerHeight= MediaQuery.sizeOf(context).height * 0.18;
+    final size = MediaQuery.sizeOf(context);
+    final containerHeight = size.height * 0.18;
+
     return Container(
       alignment: Alignment.center,
       height: containerHeight,
-      margin: EdgeInsets.only(
-          top: 0, left: 5, right: 5, bottom: 0
-        ),
-      decoration: BoxDecoration(
+      margin: const EdgeInsets.symmetric(horizontal: 5),
+      decoration: const BoxDecoration(
         color: Color(0xFFE1CFB7),
       ),
       child: Column(
         children: [
           Container(
-            height: MediaQuery.sizeOf(context).height * 0.02,
-            margin: EdgeInsets.only(
-              top: 5, left: 5, right: 5, bottom: 0
-            ),
+            height: size.height * 0.02,
+            margin: const EdgeInsets.fromLTRB(5, 5, 5, 0),
             child: Row(
               children: [
-                Container(
-                  width: MediaQuery.sizeOf(context).width * 0.16,
-                  padding: EdgeInsets.only(left: 10),
-                  child: Text(
+                SizedBox(
+                  width: size.width * 0.16,
+                  child: const Padding(
+                    padding: EdgeInsets.only(left: 10),
+                    child: Text(
                       'Kode Bus',
                       style: TextStyle(
-                        color: Color(int.parse('0xFF5B3D1E')),
+                        color: Color(0xFF5B3D1E),
                         fontFamily: 'SutasomaText',
                         fontSize: 34,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
+                  ),
                 ),
                 SizedBox(
-                  width: MediaQuery.sizeOf(context).width * 0.075,
-                  child: Center(
+                  width: size.width * 0.075,
+                  child: const Center(
                     child: Text(
                       ' Rute',
                       style: TextStyle(
-                        color: Color(int.parse('0xFF5B3D1E')),
+                        color: Color(0xFF5B3D1E),
                         fontFamily: 'SutasomaText',
                         fontSize: 34,
                         fontWeight: FontWeight.w700,
@@ -101,12 +120,12 @@ class _RouteContainerState extends State<RouteContainer> {
                   ),
                 ),
                 SizedBox(
-                  width: MediaQuery.sizeOf(context).width * 0.4,
-                  child: Center(
+                  width: size.width * 0.4,
+                  child: const Center(
                     child: Text(
                       'Arah Rute',
                       style: TextStyle(
-                        color: Color(int.parse('0xFF5B3D1E')),
+                        color: Color(0xFF5B3D1E),
                         fontFamily: 'SutasomaText',
                         fontSize: 34,
                         fontWeight: FontWeight.w700,
@@ -114,14 +133,14 @@ class _RouteContainerState extends State<RouteContainer> {
                     ),
                   ),
                 ),
-                Spacer(),
+                const Spacer(),
                 SizedBox(
-                  width: MediaQuery.sizeOf(context).width * 0.175,
-                  child: Center(
+                  width: size.width * 0.175,
+                  child: const Center(
                     child: Text(
                       'Estimasi',
                       style: TextStyle(
-                        color: Color(int.parse('0xFF5B3D1E')),
+                        color: Color(0xFF5B3D1E),
                         fontFamily: 'SutasomaText',
                         fontSize: 34,
                         fontWeight: FontWeight.w700,
@@ -133,17 +152,15 @@ class _RouteContainerState extends State<RouteContainer> {
             ),
           ),
           SizedBox(
-            height: containerHeight - MediaQuery.sizeOf(context).height * 0.025,
-            child: ListView(
-              padding: EdgeInsets.only( bottom: 5),
-              shrinkWrap: true,
-              children: _packages.map((package) => RouteBox(package: package)).toList(),
+            height: containerHeight - size.height * 0.025,
+            child: ListView.builder(
+              padding: const EdgeInsets.only(bottom: 5),
+              itemCount: _packages.length,
+              itemBuilder: (context, index) => RouteBox(package: _packages[index]),
             ),
           ),
         ],
-      )
-      
-      
+      ),
     );
   }
 }
